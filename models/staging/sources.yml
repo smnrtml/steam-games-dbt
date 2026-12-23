@@ -1,0 +1,14 @@
+version: 2
+
+
+sources:
+
+  - name: steam_kaynak
+    database: mindful-server-516509-m4
+    schema: stream_games
+
+    tables:
+      - name: games
+      - name: gamesjson
+      - name: recommendations
+      - name: users
