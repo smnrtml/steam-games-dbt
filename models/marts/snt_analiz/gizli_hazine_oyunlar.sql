@@ -2,12 +2,12 @@
 
 SELECT
 
-  title,
-  positive_ratio,
-  user_reviews,
-  price_final,
+    title,
+    positive_ratio,
+    user_reviews,
+    price_final,
 
-  CASE
+    CASE
 
         WHEN price_final = 0 THEN 'Ücretsiz Oyun'
         WHEN price_final <= 10 THEN 'Düşük Fiyatlı Oyun'
@@ -19,8 +19,7 @@ SELECT
 
 FROM {{ ref('SNT_temiz_oyunlar') }}
 
-WHERE positive_ratio >= 95
-  AND user_reviews BETWEEN 100 AND 2000
+WHERE positive_ratio >= 95 AND user_reviews BETWEEN 100 AND 2000
 
 QUALIFY ROW_NUMBER() OVER (
   PARTITION BY oyun_fiyat_segmenti ORDER BY positive_ratio DESC, user_reviews DESC) <= 5
