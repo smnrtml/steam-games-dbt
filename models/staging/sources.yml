@@ -12,3 +12,30 @@ sources:
       - name: gamesjson
       - name: recommendations
       - name: users
+
+
+
+
+models:
+  - name: stg_oyun_detay
+    columns:
+      - name: app_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: yorum_detay
+    columns:
+      - name: app_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_oyun_detay')
+                field: app_id
+      - name: user_id
+        data_tests:
+          - not_null
+      - name: is_recommended
+        data_tests:
+          - not_null
