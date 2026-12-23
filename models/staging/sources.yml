@@ -3,7 +3,7 @@ version: 2
 
 sources:
 
-  - name: steam_kaynak
+  - name: stream_games
     database: mindful-server-516509-m4
     schema: stream_games
 
