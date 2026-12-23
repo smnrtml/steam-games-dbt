@@ -13,13 +13,13 @@ SELECT
 
     END AS oyun_fiyat_segmenti,
 
-  COUNT(*) AS oyun_sayisi,
+    COUNT(*) AS oyun_sayisi,
 
-  SUM(user_reviews) AS toplam_inceleme_hacmi,
+    SUM(user_reviews) AS toplam_inceleme_hacmi,
 
-  ROUND(AVG(user_reviews), 0) AS ortalama_inceleme,
+    ROUND(AVG(user_reviews), 0) AS ortalama_inceleme,
 
-  APPROX_QUANTILES(user_reviews, 2)[OFFSET(1)] AS medyan_inceleme
+    APPROX_QUANTILES(user_reviews, 2)[OFFSET(1)] AS medyan_inceleme
 
 FROM {{ ref('SNT_temiz_oyunlar') }}
 

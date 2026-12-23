@@ -15,11 +15,11 @@ SELECT
     END AS oyun_fiyat_segmenti,
 
 
-  COUNT(*) AS oyun_sayisi,
+    COUNT(*) AS oyun_sayisi,
 
-  ROUND(AVG(positive_ratio), 1) AS ort_olumlu_oran,
+    ROUND(AVG(positive_ratio), 1) AS ort_olumlu_oran,
 
-  ROUND(AVG(user_reviews), 0) AS ort_inceleme_sayisi
+    ROUND(AVG(user_reviews), 0) AS ort_inceleme_sayisi
 
 
 FROM {{ ref('SNT_temiz_oyunlar') }}

@@ -3,7 +3,7 @@
 
 SELECT
 
-  CASE
+    CASE
 
         WHEN price_final = 0 THEN 'Ücretsiz Oyun'
         WHEN price_final <= 10 THEN 'Düşük Fiyatlı Oyun'
@@ -14,15 +14,15 @@ SELECT
     END AS oyun_fiyat_segmenti,
 
 
-  COUNT(*) AS toplam_oyun_sayisi,
+    COUNT(*) AS toplam_oyun_sayisi,
 
-  ROUND(AVG(price_final), 2) AS ortalama_fiyat,
+    ROUND(AVG(price_final), 2) AS ortalama_fiyat,
 
-  ROUND(AVG(user_reviews), 0) AS ortalama_inceleme,
+    ROUND(AVG(user_reviews), 0) AS ortalama_inceleme,
 
-  COUNTIF(positive_ratio >= 95) AS gizli_hazine_sayisi,
+    COUNTIF(positive_ratio >= 95) AS gizli_hazine_sayisi,
 
-  ROUND(COUNTIF(positive_ratio >= 95) / COUNT(*) * 100, 1) AS gizli_hazine_orani
+    ROUND(COUNTIF(positive_ratio >= 95) / COUNT(*) * 100, 1) AS gizli_hazine_orani
 
 FROM {{ ref('SNT_temiz_oyunlar') }}
 
