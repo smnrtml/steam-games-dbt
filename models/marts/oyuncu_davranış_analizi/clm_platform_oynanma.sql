@@ -9,10 +9,13 @@ WITH joined_data AS (
       WHEN g.win = TRUE AND g.mac = TRUE AND g.linux = TRUE THEN 'Windows+Mac+Linux'
       WHEN g.win = TRUE AND g.mac = TRUE AND g.linux = FALSE THEN 'Windows+Mac'
       WHEN g.win = TRUE AND g.mac = FALSE AND g.linux = TRUE THEN 'Windows+Linux'
+      WHEN g.win = FALSE AND g.mac = TRUE AND g.linux = FALSE THEN 'Sadece Mac'
+      WHEN g.win = FALSE AND g.mac = FALSE AND g.linux = TRUE THEN 'Sadece Linux'
+      WHEN g.win = FALSE AND g.mac = TRUE AND g.linux = TRUE THEN 'Mac+Linux'
       ELSE 'Diğer'
     END AS platform_grubu
-  FROM `mindful-server-516509-m4.stream_games.SNT_temiz_oyunlar` AS g
-  INNER JOIN `mindful-server-516509-m4.stream_games.yorum_detay` AS y
+  FROM {{ ref('SNT_temiz_oyunlar') }} AS g
+INNER JOIN {{ ref('yorum_detay') }} AS y
     ON g.app_id = y.app_id
 )
 

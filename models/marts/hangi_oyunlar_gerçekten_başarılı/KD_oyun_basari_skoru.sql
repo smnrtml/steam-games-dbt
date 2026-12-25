@@ -40,10 +40,12 @@ SELECT
     o.user_reviews,
     o.positive_ratio AS ham_olumlu_oran,
     m.agirlikli_olumlu_oran,
+    m.detayli_yorum_sayisi,
     -- Gerçek Başarı Skoru = Ağırlıklı Memnuniyet x LOG10(Toplam Yorum Sayısı)
     ROUND(m.agirlikli_olumlu_oran * LOG10(o.user_reviews), 2) AS basari_skoru
 FROM {{ ref('SNT_temiz_oyunlar') }} AS o
 INNER JOIN oyun_bazli_memnuniyet AS m
     ON o.app_id = m.app_id
 WHERE o.user_reviews >= 500
+  AND m.detayli_yorum_sayisi >= 100
 ORDER BY basari_skoru DESC
